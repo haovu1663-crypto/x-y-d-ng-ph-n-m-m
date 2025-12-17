@@ -1,0 +1,17 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:thuchanh"
+             xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" x:Class="thuchanh.Theloai"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Background="White">
+        <Label Content="Thể loại" Width="800" Height="77" Background="#FF89DDEB" HorizontalContentAlignment="Center" FontFamily="Times New Roman" FontSize="48" VerticalAlignment="Top"/>
+        <Label x:Name="TenTheloai" Content="Tên thể loại:" HorizontalAlignment="Left" Margin="80,120,0,0" VerticalAlignment="Top" Width="120" Height="40" FontFamily="Times New Roman" FontSize="18" HorizontalContentAlignment="Right" VerticalContentAlignment="Center"/>
+        <TextBlock x:Name="Theloai1" HorizontalAlignment="Left" Margin="200,122,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="36" Width="518" Text="" Background="#FFA5E4F6"/>
+        <dx:SimpleButton x:Name="Thêm" Content="Thêm" HorizontalAlignment="Left" Height="44" Margin="322,181,0,0" VerticalAlignment="Top" Width="236" Background="#FF37E82E"/>
+
+    </Grid>
+</UserControl>

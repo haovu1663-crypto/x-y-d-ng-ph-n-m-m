@@ -1,0 +1,23 @@
+﻿<dx:ThemedWindow
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxa="http://schemas.devexpress.com/winfx/2008/xaml/accordion" 
+    x:Class="thuchanh.MainWindow"
+    Title="MainWindow" Height="800" Width="1000">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="191*"/>
+            <ColumnDefinition Width="5*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="802*"/>
+        </Grid.ColumnDefinitions>
+        <dxa:AccordionControl HorizontalAlignment="Left" Height="784" VerticalAlignment="Center" Width="200" Background="#FFA8D8FF" Grid.ColumnSpan="4">
+            <dx:SimpleButton x:Name="Theloai" Content="Thể loại sách" Click="Theloai_Click"/>
+            <dx:SimpleButton x:Name="Sach" Content="Quản lý sách" Click="Sach_Click"/>
+            <dx:SimpleButton x:Name="Hoadon" Content="Hoá đơn" Click="Hoadon_Click"/>
+        </dxa:AccordionControl>
+        <StackPanel x:Name="stackPanelContainer" Grid.Column="3"/>
+    </Grid>
+
+</dx:ThemedWindow>
