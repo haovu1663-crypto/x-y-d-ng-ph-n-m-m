@@ -1,0 +1,342 @@
+﻿<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    
+    x:Class="profile.Profile"
+    Width="965" Height="885">
+ 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+  
+        
+        <!-- Sidebar Menu -->
+        <Border Grid.Column="0" Background="#1E3A8A" CornerRadius="0,12,12,0">
+            <StackPanel>
+                <TextBlock Text="📚 Menu" 
+                           Foreground="White" 
+                           FontSize="22" 
+                           FontWeight="Bold"
+                           Margin="16,24,0,24"/>
+
+                <Button x:Name="Hoso" 
+                        Background="#3B82F6" 
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="16,12"
+                        Margin="12,0,12,8"
+                        Cursor="Hand" Click="Profile_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" 
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="👤" FontSize="18" Margin="0,0,10,0"/>
+                                    <TextBlock Text="Hồ sơ" 
+                                               FontSize="15" 
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#60A5FA"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Column="1" Background="#F3F4F6" CornerRadius="12" Margin="12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="32,24,32,32">
+
+                    <!-- Page Header -->
+                    <TextBlock Text="Thông Tin Cá Nhân" 
+                               FontFamily="Segoe UI" 
+                               FontSize="24" 
+                               FontWeight="Bold"
+                               Foreground="#1F2937"
+                               Margin="0,0,0,32"/>
+
+                    <!-- Profile Picture Section -->
+                    <Border Background="White" 
+                            CornerRadius="12" 
+                            Padding="32"
+                            Margin="0,0,0,24">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Direction="270" ShadowDepth="2" Opacity="0.06" BlurRadius="8"/>
+                        </Border.Effect>
+
+                        <StackPanel HorizontalAlignment="Center">
+                            <Border Width="160" 
+                                    Height="160" 
+                                    CornerRadius="80"
+                                    BorderBrush="#E5E7EB"
+                                    BorderThickness="4"
+                                    Margin="0,0,0,20">
+                                <Border.Background>
+                                    <!-- image ở đây -->
+                                    <ImageBrush x:Name="ProfileImage" 
+                                                
+                                                Stretch="UniformToFill"/>
+                                </Border.Background>
+                            </Border>
+
+                            <Border Background="#2563EB" 
+                                    CornerRadius="8" 
+                                    Height="44"
+                                    Width="200"
+                                    Cursor="Hand">
+                                <dx:SimpleButton x:Name="Anh" 
+                                                 Content="📷 Thay đổi ảnh" 
+                                                 Background="Transparent"
+                                                 Click="Anh_Click"
+                                                 BorderThickness="0"
+                                                 Foreground="White"
+                                                 FontFamily="Segoe UI"
+                                                 FontSize="14"
+                                                 FontWeight="SemiBold"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"
+                                                 />
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Personal Information Section -->
+                    <Border Background="White" 
+                            CornerRadius="12" 
+                            Padding="32"
+                            Margin="0,0,0,24">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Direction="270" ShadowDepth="2" Opacity="0.06" BlurRadius="8"/>
+                        </Border.Effect>
+
+                        <StackPanel>
+                            <TextBlock Text="Thông Tin Cơ Bản" 
+                                       FontFamily="Segoe UI" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold"
+                                       Foreground="#1F2937"
+                                       Margin="0,0,0,24"/>
+
+                            <!-- Employee Name -->
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Họ và tên" 
+                                           Grid.Column="0"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Segoe UI" 
+                                           FontSize="15" 
+                                           FontWeight="Medium"
+                                           Foreground="#1F2937"/>
+
+                                <Border Grid.Column="1" 
+                                        Background="White" 
+                                        BorderBrush="#E5E7EB" 
+                                        BorderThickness="1" 
+                                        CornerRadius="8"
+                                        Height="48">
+                                    <TextBox x:Name="TenNhanVien"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             FontFamily="Segoe UI"
+                                             FontSize="14"
+                                             Foreground="#374151"
+                                             VerticalContentAlignment="Center"
+                                             Padding="16,0" TextChanged="TenNhanVien_TextChanged"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Phone Number -->
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Số điện thoại" 
+                                           Grid.Column="0"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Segoe UI" 
+                                           FontSize="15" 
+                                           FontWeight="Medium"
+                                           Foreground="#1F2937"/>
+
+                                <Border Grid.Column="1" 
+                                        Background="White" 
+                                        BorderBrush="#E5E7EB" 
+                                        BorderThickness="1" 
+                                        CornerRadius="8"
+                                        Height="48">
+                                    <TextBox x:Name="SoDienThoai"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             FontFamily="Segoe UI"
+                                             FontSize="14"
+                                             Foreground="#374151"
+                                             VerticalContentAlignment="Center"
+                                             Padding="16,0" TextChanged="SoDienThoai_TextChanged"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Address -->
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Địa chỉ" 
+                                           Grid.Column="0"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Segoe UI" 
+                                           FontSize="15" 
+                                           FontWeight="Medium"
+                                           Foreground="#1F2937"/>
+
+                                <Border Grid.Column="1" 
+                                        Background="White" 
+                                        BorderBrush="#E5E7EB" 
+                                        BorderThickness="1" 
+                                        CornerRadius="8"
+                                        Height="48">
+                                    <TextBox x:Name="DiaChi"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             FontFamily="Segoe UI"
+                                             FontSize="14"
+                                             Foreground="#374151"
+                                             VerticalContentAlignment="Center"
+                                             Padding="16,0" TextChanged="DiaChi_TextChanged"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Position -->
+                            <Grid Margin="0,0,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="Chức vụ" 
+                                           Grid.Column="0"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Segoe UI" 
+                                           FontSize="15" 
+                                           FontWeight="Medium"
+                                           Foreground="#1F2937"/>
+
+                                <Border Grid.Column="1" 
+                                        Background="White" 
+                                        BorderBrush="#E5E7EB" 
+                                        BorderThickness="1" 
+                                        CornerRadius="8"
+                                        Height="48">
+                                    <ComboBox x:Name="ChucVu"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              FontFamily="Segoe UI"
+                                              FontSize="14"
+                                              Foreground="#374151"
+                                              VerticalContentAlignment="Center"
+                                              Padding="16,0" SelectionChanged="ChucVu_SelectionChanged">
+                                        <ComboBoxItem Content="Nhân viên"/>
+                                        <ComboBoxItem Content="Quản lý"/>
+                                    </ComboBox>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Account Information Section -->
+
+
+                    <!-- Action Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                        <Border Background="#F59E0B" 
+                                CornerRadius="8" 
+                                Height="52"
+                                Width="180"
+                                Margin="12,0,12,0"
+                                Cursor="Hand">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#F59E0B" Direction="270" ShadowDepth="2" Opacity="0.4" BlurRadius="12"/>
+                            </Border.Effect>
+                            <dx:SimpleButton x:Name="sua" 
+                                   Content="✎ Sửa Thông Tin " 
+                                   Background="Transparent"
+                                   BorderThickness="0"
+                                   Foreground="White"
+                                   FontFamily="Segoe UI"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   HorizontalContentAlignment="Center"
+                                   VerticalContentAlignment="Center"/>
+                        </Border>
+
+                        <!-- Save Button -->
+                        <Border Background="#10B981" 
+                                CornerRadius="8" 
+                                Height="52"
+                                Width="200"
+                                Margin="0,0,16,0"
+                                Cursor="Hand">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#10B981" Direction="270" ShadowDepth="2" Opacity="0.4" BlurRadius="12"/>
+                            </Border.Effect>
+                            <dx:SimpleButton x:Name="LuuBtn" 
+                                             Content="✓ Lưu thay đổi" 
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="White"
+                                             FontFamily="Segoe UI"
+                                             FontSize="16"
+                                             FontWeight="SemiBold"
+                                             HorizontalContentAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             />
+                        </Border>
+
+                        <!-- Cancel Button -->
+                        <Border Background="#6B7280" 
+                                CornerRadius="8" 
+                                Height="52"
+                                Width="200"
+                                Cursor="Hand">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#6B7280" Direction="270" ShadowDepth="2" Opacity="0.4" BlurRadius="12"/>
+                            </Border.Effect>
+                            <dx:SimpleButton x:Name="HuyBtn" 
+                                             Content="✗ Hủy bỏ" 
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="White"
+                                             FontFamily="Segoe UI"
+                                             FontSize="16"
+                                             FontWeight="SemiBold"
+                                             HorizontalContentAlignment="Center"
+                                             VerticalContentAlignment="Center"
+                                             />
+                        </Border>
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>
